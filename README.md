@@ -35,43 +35,197 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-
 # 🚀 CrossX Media - Kanban Workspace
 
----
-## 🛠️ Tech Stack & Architecture
-
-This application leverages a modern, highly scalable tech stack:
-
-* **Framework:** Next.js (App Router)
-* **Language:** TypeScript
-* **State Management:** Zustand (Decoupled, global client state for modal control and optimistic UI updates)
-* **Styling:** Tailwind CSS (Custom glassmorphism, dark-theme aesthetics, and dynamic conditional styling)
-* **Database & Backend:** Supabase (PostgreSQL with strict Row Level Security policies)
-* **Authentication:** Supabase Auth (JWT securely stored in cookies for Next.js Middleware route protection)
-* **Real-time Engine:** Supabase WebSockets (`supabase.channel` for live Postgres changes)
-* **Icons & Notifications:** Lucide React, Sonner (Toasts)
+A modern real-time Kanban project management application built with Next.js, TypeScript, Supabase, and Tailwind CSS. Users can create boards, manage tasks, collaborate with team members, and track project progress in real time.
 
 ---
 
-## 🗺️ Application Flow & How to Use
+# 🔗 Project Links
 
-The application is designed with a seamless, intuitive user journey:
+**Live Deployment (Vercel):** https://trello-style-kanban-board-mrinmoy-g.vercel.app/
 
-1. **Authentication & Onboarding:** * Users land on the authentication screen to Sign Up or Log In. 
-   * *Architecture Note:* Upon successful login, a secure JWT cookie is generated. Next.js Middleware intercepts all requests to `/dashboard` to ensure only authenticated users can access the workspace.
-2. **The Dashboard (Workspace):**
-   * Users are greeted with a personalized dashboard displaying all their active boards.
-   * A dynamic **Goal Tracker** calculates a real-time progress bar for each board based on the ratio of completed tasks to total tasks.
-   * Users can create, rename, or delete project boards via global modals.
-3. **The Real-Time Kanban Canvas:**
-   * Clicking a board opens the interactive Kanban canvas with three standard columns: `TODO`, `IN_PROGRESS`, and `DONE`.
-   * **Task Management:** Users can click the "+" button on any column to create a task.
-   * **Due Dates:** The task creation modal utilizes a native HTML5 calendar picker. If a task's due date passes the current date, the UI dynamically renders a red "Overdue" badge on the task card.
-   * **Drag and Drop:** Users can grab a task card and smoothly drag it across columns. This utilizes lightweight, native HTML5 Drag and Drop APIs rather than heavy external libraries to ensure maximum performance.
-   * **Real-Time Sync:** Moving a card triggers a Supabase database update. A WebSocket channel listens for these changes and instantly syncs the UI across all active browser sessions.
-4. **Collaboration & Security:**
-   * Click the **Invite** button at the top of the board to open the Team Directory. 
-   * Users can invite colleagues via email, demonstrating an understanding of relational database structures and Role-Based Access controls.
+---
+
+# ✨ Features
+
+- Secure User Authentication (Sign Up / Login)
+- Protected Dashboard using Next.js Middleware
+- Create, Rename, and Delete Project Boards
+- Real-Time Kanban Workspace
+- Drag & Drop Task Management
+- Task Due Date Tracking with Overdue Indicators
+- Goal Progress Tracking
+- Team Collaboration & User Invitations
+- Real-Time Synchronization using Supabase Realtime
+- Responsive Modern UI
+- Dark Theme Design
+
+---
+
+# 🛠️ Technologies Used
+
+### Frontend
+
+- Next.js (App Router)
+- TypeScript
+- React
+- Tailwind CSS
+
+### State Management
+
+- Zustand
+
+### Backend & Database
+
+- Supabase
+- PostgreSQL
+
+### Authentication
+
+- Supabase Auth
+
+### Real-Time Communication
+
+- Supabase Realtime Channels (WebSockets)
+
+### UI Utilities
+
+- Lucide React
+- Sonner
+
+---
+
+# 📦 Project Setup Instructions
+
+## 1. Clone the Repository
+
+```bash
+git clone <your-github-repository-url>
+cd <project-folder-name>
+```
+
+## 2. Install Dependencies
+
+```bash
+npm install
+```
+
+## 3. Create Environment Variables
+
+Create a file named:
+
+```bash
+.env.local
+```
+
+Since `.env.local` is included in `.gitignore`, it is not available in the repository and must be created manually.
+
+Add the following variables:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+You can find these values inside:
+
+Supabase Dashboard → Project Settings → API
+
+---
+
+## 4. Run the Development Server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+in your browser.
+
+---
+
+## 5. Build for Production
+
+```bash
+npm run build
+```
+
+## 6. Start Production Server
+
+```bash
+npm start
+```
+
+---
+
+# 🗺️ Application Flow
+
+## Authentication
+
+- Users can Sign Up or Log In.
+- Authenticated users are redirected to the dashboard.
+- Protected routes are secured using Next.js Middleware and Supabase authentication.
+
+## Dashboard
+
+- View all project boards.
+- Create, rename, and delete boards.
+- Track project completion using the Goal Tracker progress bar.
+
+## Kanban Workspace
+
+Each board contains:
+
+- TODO
+- IN_PROGRESS
+- DONE
+
+Users can:
+
+- Create tasks
+- Move tasks between columns using drag-and-drop
+- Track task deadlines
+- View overdue task indicators
+
+## Real-Time Updates
+
+- Changes are instantly synchronized across active sessions.
+- Powered by Supabase Realtime WebSocket channels.
+
+## Collaboration
+
+- Invite team members using email.
+- Shared board access supports collaborative task management.
+
+---
+
+# 🤖 AI Tools Used During Development
+
+The following AI tools were used to assist with development tasks such as code suggestions, debugging assistance, documentation improvements, and development guidance:
+
+- Google Gemini
+
+AI tools were used as development assistants. All application architecture, implementation, testing, and final integration were completed and reviewed by the developer.
+
+---
+
+# ⚠️ Assumptions & Limitations
+
+- Users must provide valid email credentials for authentication.
+- Internet connectivity is required for real-time synchronization.
+- Team invitation functionality depends on valid user email addresses.
+- The application currently uses three fixed Kanban columns:
+  - TODO
+  - IN_PROGRESS
+  - DONE
+
+- Supabase project credentials must be configured correctly in `.env.local`.
+- Real-time updates depend on Supabase Realtime services being available.
 
 ---
