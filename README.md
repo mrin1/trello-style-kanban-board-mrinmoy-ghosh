@@ -124,9 +124,10 @@ Since `.env.local` is included in `.gitignore`, it is not available in the repos
 Add the following variables:
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
+NEXT_PUBLIC_SUPERBASE_URL = "https://dibrhbsdaqquzalsckns.supabase.co"
+NEXT_PUBLIC_SUPERBASE_ANON_KEY = "sb_publishable_ui3Dl1r--f9cT9ks7yEadg_JAhiDaAW"
+RESEND_API_KEY = "re_ScGpNEUd_3EXJ5CFUEGb22gKssMGeGT61"
+
 
 You can find these values inside:
 
